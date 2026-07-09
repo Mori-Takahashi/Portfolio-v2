@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PortfolioData, Testimonial } from '../../models/portfolio.model';
 import { TranslationService } from '../../services/translation.service';
+import { prefersReducedMotion } from '../../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,30 +26,36 @@ export class TestimonialsComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    gsap.fromTo('.testimonials-wrapper',
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: '.testimonials-wrapper', start: 'top 88%', toggleActions: 'play none none none' } }
-    );
+    if (!prefersReducedMotion()) {
+      gsap.fromTo('.testimonials-wrapper',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out',
+          scrollTrigger: { trigger: '.testimonials-wrapper', start: 'top 88%', toggleActions: 'play none none none' } }
+      );
 
-    this.autoplayInterval = setInterval(() => {
-      this.goTo((this.activeIndex() + 1) % this.testimonials.length);
-    }, 6000);
+      this.autoplayInterval = setInterval(() => {
+        this.goTo((this.activeIndex() + 1) % this.testimonials.length);
+      }, 6000);
+    }
   }
 
   goTo(idx: number): void {
     if (idx === this.activeIndex()) return;
+    if (prefersReducedMotion()) {
+      this.activeIndex.set(idx);
+      return;
+    }
     const cards = document.querySelectorAll<HTMLElement>('.testimonial-card');
     const prev  = cards[this.activeIndex()];
     const next  = cards[idx];
     if (!prev || !next) return;
 
     gsap.to(prev, {
-      opacity: 0, y: -20, duration: 0.3, ease: 'power2.in',
+      opacity: 0, y: -12, duration: 0.25, ease: 'power2.in',
       onComplete: () => {
         this.activeIndex.set(idx);
         setTimeout(() => {
-          gsap.fromTo(next, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+          gsap.fromTo(next, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
         });
       },
     });

@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PortfolioData } from '../../models/portfolio.model';
 import { TranslationService } from '../../services/translation.service';
+import { prefersReducedMotion } from '../../utils/motion';
 
 declare global {
   interface Window {
@@ -49,16 +50,18 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
   private widgetId: string | undefined;
 
   ngAfterViewInit(): void {
-    gsap.fromTo('.contact-left',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: '.contact-left', start: 'top 88%', toggleActions: 'play none none none' } }
-    );
-    gsap.fromTo('.contact-form',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.7, delay: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: '.contact-form', start: 'top 88%', toggleActions: 'play none none none' } }
-    );
+    if (!prefersReducedMotion()) {
+      gsap.fromTo('.contact-left',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out',
+          scrollTrigger: { trigger: '.contact-left', start: 'top 88%', toggleActions: 'play none none none' } }
+      );
+      gsap.fromTo('.contact-form',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.45, delay: 0.06, ease: 'power3.out',
+          scrollTrigger: { trigger: '.contact-form', start: 'top 88%', toggleActions: 'play none none none' } }
+      );
+    }
 
     // Register callback for when Turnstile script finishes loading
     window.__cfTurnstileLoad = () => this.renderTurnstile();
@@ -107,7 +110,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
         body: JSON.stringify({ name, email, message, 'cf-turnstile-response': this.turnstileToken }),
       });
 
-      if (btn) gsap.to(btn, { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.5)' });
+      if (btn) gsap.to(btn, { scale: 1, duration: 0.25, ease: 'power2.out' });
 
       if (res.ok) {
         this.showMsg(this.ts.t('form_sent'), true);
@@ -118,7 +121,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
         this.showMsg(this.ts.t('form_error'), false);
       }
     } catch {
-      if (btn) gsap.to(btn, { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.5)' });
+      if (btn) gsap.to(btn, { scale: 1, duration: 0.25, ease: 'power2.out' });
       this.showMsg(this.ts.t('form_error'), false);
     }
 
@@ -129,7 +132,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
     this.successMsg.set(msg);
     const el = document.querySelector<HTMLElement>('.form-success');
     if (el) {
-      el.style.color = ok ? 'var(--orange)' : '#ff4444';
+      el.style.color = ok ? 'var(--accent)' : '#ff4444';
       gsap.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 });
       setTimeout(() => gsap.to(el, { opacity: 0, duration: 0.4 }), 5000);
     }

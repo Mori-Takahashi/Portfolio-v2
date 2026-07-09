@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { PortfolioData } from '../../models/portfolio.model';
 import { AnimationStateService } from '../../services/animation-state.service';
 import { TranslationService } from '../../services/translation.service';
+import { prefersReducedMotion } from '../../utils/motion';
 
 @Component({
   selector: 'app-hero',
@@ -42,14 +43,16 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // Set initial invisible states
-    gsap.set([
-      '.hero-hi', '.hero-first', '.hero-last',
-      '.hero-role', '.hero-desc', '.hero-actions', '.hero-socials', '.hero-scroll-hint',
-    ], { opacity: 0 });
-    gsap.set(['.hero-role', '.hero-desc', '.hero-actions', '.hero-socials'], { y: 30 });
-    gsap.set(['.hero-hi', '.hero-first', '.hero-last'], { y: 50 });
-    gsap.set('#heroVisual', { opacity: 0, x: 60 });
+    if (!prefersReducedMotion()) {
+      // Set initial invisible states
+      gsap.set([
+        '.hero-hi', '.hero-first', '.hero-last',
+        '.hero-role', '.hero-desc', '.hero-actions', '.hero-socials', '.hero-scroll-hint',
+      ], { opacity: 0 });
+      gsap.set(['.hero-role', '.hero-desc', '.hero-actions', '.hero-socials'], { y: 14 });
+      gsap.set(['.hero-hi', '.hero-first', '.hero-last'], { y: 24 });
+      gsap.set('#heroVisual', { opacity: 0, x: 28 });
+    }
 
     this.sub = this.animState.preloaderDone$.subscribe(() => {
       this.animate();
@@ -59,16 +62,17 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private animate(): void {
-    gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.2 })
-      .to('.hero-hi',          { opacity: 1, y: 0, duration: 0.5 })
-      .to('.hero-first',       { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
-      .to('.hero-last',        { opacity: 1, y: 0, duration: 0.6 }, '-=0.45')
-      .to('.hero-role',        { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
-      .to('.hero-desc',        { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
-      .to('.hero-actions',     { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
-      .to('.hero-socials',     { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
-      .to('#heroVisual',       { opacity: 1, x: 0, duration: 0.9, ease: 'power2.out' }, '-=0.7')
-      .to('.hero-scroll-hint', { opacity: 1, duration: 0.5 }, '-=0.3');
+    if (prefersReducedMotion()) return;
+    gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1 })
+      .to('.hero-hi',          { opacity: 1, y: 0, duration: 0.35 })
+      .to('.hero-first',       { opacity: 1, y: 0, duration: 0.45 }, '-=0.2')
+      .to('.hero-last',        { opacity: 1, y: 0, duration: 0.45 }, '-=0.35')
+      .to('.hero-role',        { opacity: 1, y: 0, duration: 0.35 }, '-=0.15')
+      .to('.hero-desc',        { opacity: 1, y: 0, duration: 0.35 }, '-=0.2')
+      .to('.hero-actions',     { opacity: 1, y: 0, duration: 0.35 }, '-=0.2')
+      .to('.hero-socials',     { opacity: 1, y: 0, duration: 0.35 }, '-=0.15')
+      .to('#heroVisual',       { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out' }, '-=0.5')
+      .to('.hero-scroll-hint', { opacity: 1, duration: 0.35 }, '-=0.2');
   }
 
   private restartTyping(): void {
