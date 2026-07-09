@@ -44,7 +44,7 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     // Set initial invisible states
     gsap.set([
-      '.hero-badge', '.hero-hi', '.hero-first', '.hero-last',
+      '.hero-hi', '.hero-first', '.hero-last',
       '.hero-role', '.hero-desc', '.hero-actions', '.hero-socials', '.hero-scroll-hint',
     ], { opacity: 0 });
     gsap.set(['.hero-role', '.hero-desc', '.hero-actions', '.hero-socials'], { y: 30 });
@@ -55,14 +55,12 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
       this.animate();
       this.startTyping();
       this.typingStarted = true;
-      this.setupMagnetic();
     });
   }
 
   private animate(): void {
     gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.2 })
-      .to('.hero-badge',       { opacity: 1, y: 0, duration: 0.6 })
-      .to('.hero-hi',          { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
+      .to('.hero-hi',          { opacity: 1, y: 0, duration: 0.5 })
       .to('.hero-first',       { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
       .to('.hero-last',        { opacity: 1, y: 0, duration: 0.6 }, '-=0.45')
       .to('.hero-role',        { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
@@ -71,28 +69,6 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
       .to('.hero-socials',     { opacity: 1, y: 0, duration: 0.5 }, '-=0.2')
       .to('#heroVisual',       { opacity: 1, x: 0, duration: 0.9, ease: 'power2.out' }, '-=0.7')
       .to('.hero-scroll-hint', { opacity: 1, duration: 0.5 }, '-=0.3');
-
-    // Mouse parallax on hero visual
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth  - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      gsap.to('.card-dev',    { x: -x * 0.8, y: -y * 0.8, duration: 1, ease: 'power2.out' });
-      gsap.to('.card-remote', { x:  x * 0.6, y:  y * 0.6, duration: 1, ease: 'power2.out' });
-    });
-  }
-
-  private setupMagnetic(): void {
-    document.querySelectorAll<HTMLElement>('.magnetic').forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const r  = el.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width  / 2) * 0.35;
-        const dy = (e.clientY - r.top  - r.height / 2) * 0.35;
-        gsap.to(el, { x: dx, y: dy, duration: 0.4, ease: 'power3.out' });
-      });
-      el.addEventListener('mouseleave', () => {
-        gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-      });
-    });
   }
 
   private restartTyping(): void {
