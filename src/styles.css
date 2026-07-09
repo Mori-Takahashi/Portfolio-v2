@@ -40,13 +40,12 @@ body {
   font-size: 16px;
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none;
 }
 
 img { display: block; max-width: 100%; }
 a   { text-decoration: none; color: inherit; }
 ul  { list-style: none; }
-button { cursor: none; border: none; background: none; }
+button { cursor: pointer; border: none; background: none; }
 
 ::-webkit-scrollbar        { width: 4px; }
 ::-webkit-scrollbar-track  { background: var(--bg); }
@@ -70,19 +69,6 @@ button { cursor: none; border: none; background: none; }
   width: 0%;
   z-index: 9999;
   pointer-events: none;
-}
-
-/* ── Custom Cursor ──────────────────────────────────────────── */
-#cursor-blob {
-  position: fixed;
-  width: 48px; height: 48px;
-  background: #ffffff;
-  border-radius: 50%;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 10000;
-  transform: translate(-50%, -50%);
-  will-change: transform;
 }
 
 /* ── Preloader ──────────────────────────────────────────────── */
@@ -650,6 +636,4 @@ section { padding: 120px 0; position: relative; }
 /* ── Reduced Motion ──────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  #cursor-blob { display: none; }
-  body { cursor: auto; }
 }
