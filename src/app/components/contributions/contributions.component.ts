@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PortfolioData } from '../../models/portfolio.model';
 import { TranslationService } from '../../services/translation.service';
+import { prefersReducedMotion } from '../../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,15 +20,15 @@ export class ContributionsComponent implements AfterViewInit, OnDestroy {
   readonly ts = inject(TranslationService);
 
   ngAfterViewInit(): void {
-    this.animate();
+    if (!prefersReducedMotion()) this.animate();
   }
 
   private animate(): void {
     gsap.utils.toArray<HTMLElement>('.contribution-card').forEach((card, i) => {
       gsap.fromTo(card,
-        { opacity: 0, y: 60 },
+        { opacity: 0, y: 24 },
         {
-          opacity: 1, y: 0, duration: 0.7, delay: i * 0.15, ease: 'power3.out',
+          opacity: 1, y: 0, duration: 0.45, delay: i * 0.08, ease: 'power3.out',
           scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' },
         }
       );

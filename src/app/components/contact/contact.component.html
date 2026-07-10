@@ -67,7 +67,7 @@
 
         <div #turnstileContainer class="turnstile-container"></div>
 
-        <button type="submit" class="btn btn-primary btn-submit magnetic" [disabled]="sending()">
+        <button type="submit" class="btn btn-primary btn-submit" [disabled]="sending()">
           <span>{{ sending() ? ts.t('contact_sending') : ts.t('contact_send') }}</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="22" y1="2" x2="11" y2="13"/>
